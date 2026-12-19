@@ -1,0 +1,17 @@
+.venv/
+FULL_CODE/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+FULL_CODE/.pytest_cache/
+FULL_CODE/frontend/node_modules/
+FULL_CODE/frontend/dist/
+FULL_CODE/frontend/.angular/
+saffron_governance.db
+FULL_CODE/saffron_governance.db
+audit_log.jsonl
+FULL_CODE/audit_log.jsonl
+*.log
+.env
+FULL_CODE/.env
+Mlrit_GitHub_Ready.zip
