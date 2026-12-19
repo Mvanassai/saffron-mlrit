@@ -392,7 +392,11 @@ export interface CustomerPortfolioResponse {
 @Injectable({ providedIn: 'root' })
 export class SaffronApiService {
   private readonly http = inject(HttpClient);
-  private readonly baseUrl = 'http://127.0.0.1:8001';
+  private readonly baseUrl =
+    typeof window !== 'undefined' &&
+    (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+      ? 'http://127.0.0.1:8001'
+      : 'https://saffron-mlrit-1.onrender.com';
 
   getHealth(): Observable<{ status: string; service: string }> {
     return this.http.get<{ status: string; service: string }>(`${this.baseUrl}/health`);

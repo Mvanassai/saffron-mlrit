@@ -187,6 +187,7 @@ def create_app(
             "http://localhost:4200",
             "http://127.0.0.1:4200",
         ],
+        allow_origin_regex=r"https://.*\.vercel\.app",
         allow_credentials=True,
         allow_methods=["*"],
         allow_headers=["*"],
@@ -263,6 +264,10 @@ def create_app(
             )
             raise HTTPException(status_code=401, detail="Invalid or expired session token.")
         return claims["username"], claims["role"]
+
+    @app.get("/")
+    def root() -> Dict[str, str]:
+        return {"status": "ok", "service": "saffron-masking", "docs": "/docs", "health": "/health"}
 
     @app.get("/health")
     def health() -> Dict[str, str]:
